@@ -1,9 +1,10 @@
-# Three Strand Partners – website
+# 3Strand Partners – website
 
 Served by GitHub Pages at https://threestrandpartners.com (see `CNAME`).
 
-- `/` – public landing page (`index.html`, generated)
-- `/stage/` – full draft site for internal review: home plus `pe-fund/`, `pe-firm/`, `portfolio-company/` (generated, `noindex`)
-- `build.py` – **edit content here**, then run `python3 build.py` to regenerate all pages
-- `css/site.css` – shared styles · `img/` – logo, photos · `downloads/` – 100-day checklist PDF and its HTML source
-- Note: `/stage/` is unlisted, not private. Anyone with the link can open it, and the repo is public.
+- `src/pages/<slug>.html` – **edit page content here** (body only; title, description and nav key are comments at the top)
+- `build.py` – run `python3 build.py` to wrap every page in the shared header, navigation and footer and write `<slug>/index.html` (`src/pages/index.html` becomes the home page)
+- `css/site.css` – shared header, mobile menu, footer and layout rules
+- `img/` – photos, video posters, `3strand-icon.svg` (favicon) and `3strand-mark.svg`
+- `media/` – videos
+- Brand: Schibsted Grotesk; slate #383E49, stone #EEEAE3, red #8E3434 (#B03A3A on slate)

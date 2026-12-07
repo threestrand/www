@@ -1,11 +1,13 @@
 // 3Strand Partners website contact form.
-// POST /contact from threestrandpartners.com -> Turnstile check -> email to hello@ via Cloudflare Email Service.
+// POST /contact (contact form) and POST /download (white paper sign-up) from threestrandpartners.com
+// -> Turnstile check -> email to hello@ via Cloudflare Email Service.
 // Config (Worker settings): ALLOWED_ORIGINS and TURNSTILE_HOSTNAMES (comma-separated), TURNSTILE_SECRET (secret),
 // EMAIL (send_email binding locked to hello@), LIMITER (rate limit binding). No secrets live in this file.
 
 const FROM = { email: "website@threestrandpartners.com", name: "3Strand website" };
 const TO = "hello@threestrandpartners.com";
-const ACTION = "contact";
+const ACTIONS = { "/contact": "contact", "/download": "download" };
+const PAPERS = { "back-of-the-tapestry": "The Back of the Tapestry (white paper)" };
 const LEVELS = ["PE Fund", "PE Firm", "Portfolio Company", "Other"];
 const MAX = { name: 100, email: 254, phone: 40, firm: 150, priority: 4000 };
 const PHONE_RE = /^[0-9+().\-\s]{7,40}$|^[0-9+().\-\s]{7,30}(x|ext\.?)\s?[0-9]{1,6}$/i;
@@ -22,6 +24,41 @@ function json(body, status, cors) {
   });
 }
 
+async function send(env, msg, cors) {
+  try {
+    await env.EMAIL.send(msg);
+  } catch (e) {
+    console.error("send failed", e && e.code, e && e.message);
+    return json({ ok: false, error: "send" }, 502, cors);
+  }
+  return json({ ok: true }, 200, cors);
+}
+
+function rowsHtml(rows, footer) {
+  return '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#383E49">' +
+    rows.map(function (r) {
+      return '<p style="margin:0 0 14px"><strong>' + esc(r[0]) + '</strong><br>' + esc(r[1]).replace(/\n/g, "<br>") + "</p>";
+    }).join("") +
+    '<p style="margin:18px 0 0;color:#6B655C;font-size:13px">' + esc(footer) + "</p></div>";
+}
+
+// White paper sign-up: name and work email, then the page unlocks the download.
+async function handleDownload(env, get, ip, cors) {
+  const name = oneLine(get("name"));
+  const email = get("email");
+  const paperKey = get("paper") || "back-of-the-tapestry";
+  const paper = PAPERS[paperKey];
+  if (!name || name.length > MAX.name || !email || email.length > MAX.email || !EMAIL_RE.test(email) || !paper) {
+    return json({ ok: false, error: "invalid" }, 400, cors);
+  }
+  const human = await verifyTurnstile(env, get("cf-turnstile-response"), ip, "download");
+  if (!human) return json({ ok: false, error: "verification" }, 403, cors);
+  const rows = [["Full name", name], ["Work email", email], ["Downloaded", paper]];
+  const footer = "Sent from the Insights page at threestrandpartners.com. They gave their details to download the paper and agreed to join the 3Strand email list.";
+  const text = rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n\n") + "\n\n" + footer;
+  return send(env, { from: FROM, to: TO, replyTo: email, subject: "White paper download: " + name, text: text, html: rowsHtml(rows, footer) }, cors);
+}
+
 function oneLine(s) {
   return s.replace(/[\r\n\t]+/g, " ").replace(/\s{2,}/g, " ").trim();
 }
@@ -30,7 +67,7 @@ function esc(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
-async function verifyTurnstile(env, token, ip) {
+async function verifyTurnstile(env, token, ip, action) {
   const hostnames = new Set(list(env.TURNSTILE_HOSTNAMES));
   if (typeof token !== "string" || token.length === 0 || token.length > 2048 || hostnames.size === 0 || !env.TURNSTILE_SECRET) {
     return false;
@@ -46,7 +83,7 @@ async function verifyTurnstile(env, token, ip) {
     });
     if (!r.ok) return false;
     const result = await r.json();
-    return result.success === true && result.action === ACTION && hostnames.has(result.hostname);
+    return result.success === true && result.action === action && hostnames.has(result.hostname);
   } catch (e) {
     return false; // fail closed
   }
@@ -60,7 +97,8 @@ export default {
     const cors = { Vary: "Origin" };
     if (allowed.indexOf(origin) !== -1) cors["Access-Control-Allow-Origin"] = origin;
 
-    if (url.pathname !== "/contact") return new Response("Not found", { status: 404 });
+    const action = ACTIONS[url.pathname];
+    if (!action) return new Response("Not found", { status: 404 });
 
     if (request.method === "OPTIONS") {
       return new Response(null, {
@@ -94,6 +132,8 @@ export default {
     // Honeypot: real visitors never see or fill this field. Pretend success so bots learn nothing.
     if (get("website")) return json({ ok: true }, 200, cors);
 
+    if (action === "download") return handleDownload(env, get, ip, cors);
+
     const name = oneLine(get("name"));
     const email = get("email");
     const phone = oneLine(get("phone"));
@@ -109,7 +149,7 @@ export default {
       return json({ ok: false, error: "invalid" }, 400, cors);
     }
 
-    const human = await verifyTurnstile(env, get("cf-turnstile-response"), ip);
+    const human = await verifyTurnstile(env, get("cf-turnstile-response"), ip, action);
     if (!human) return json({ ok: false, error: "verification" }, 403, cors);
 
     const subject = "Website inquiry: " + name + (firm ? " (" + firm + ")" : "");

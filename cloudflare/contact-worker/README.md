@@ -4,6 +4,8 @@ Backend for the contact form at threestrandpartners.com/contact. Deployed in the
 
 Flow: browser form → `POST /contact` → origin check, rate limit, field checks, honeypot → Cloudflare Turnstile verification (action `contact`, approved hostnames) → email to hello@threestrandpartners.com through Cloudflare Email Service, with the visitor's address as Reply-To.
 
+A second route, `POST /download`, backs the white paper panel on the Insights page: name and work email, Turnstile action `download`, then an email to hello@ ("White paper download: …"). On success the page unlocks the PDF. Papers are listed in `PAPERS` in `worker.js`.
+
 ## Settings on the Worker (not in this repo)
 
 | Name | Kind | Value |
@@ -14,7 +16,7 @@ Flow: browser form → `POST /contact` → origin check, rate limit, field check
 | `TURNSTILE_HOSTNAMES` | plain text | `threestrandpartners.com,www.threestrandpartners.com` |
 | `TURNSTILE_SECRET` | secret | Turnstile widget secret (never committed) |
 
-The Turnstile sitekey is public and lives in `src/pages/contact.html`.
+The Turnstile sitekey is public and lives in `src/pages/contact.html` and `src/pages/insights.html`.
 
 ## Cost
 

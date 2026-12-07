@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/site.css">
+<!-- Google Analytics 4: loads only on the live domain -->
+<script>(function(){var h=location.hostname;if(h!=='threestrandpartners.com'&&h!=='www.threestrandpartners.com')return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-DKPQN6VM2L';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-DKPQN6VM2L');})();</script>
 </head>
 <body>
 <header class="site-header">
@@ -69,7 +71,7 @@ opener.addEventListener("click",open);
 d.addEventListener("click",function(e){if(e.target.closest("[data-close]"))close();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!d.hidden)close();});
 form.addEventListener("submit",function(e){e.preventDefault();if(busy)return;var data=new URLSearchParams(new FormData(form));if(!data.get("cf-turnstile-response")){show("Please wait a moment for the security check to finish, then try again.");return;}busy=true;btn.disabled=true;btn.textContent="Sending\u2026";msg.hidden=true;
-fetch(ENDPOINT,{method:"POST",body:data}).then(function(r){return r.json().catch(function(){return{ok:false};});}).then(function(res){if(res&&res.ok){form.hidden=true;done.hidden=false;link.focus();link.click();}else if(res&&res.error==="invalid"){show("Please check your name and work email, then try again.");}else if(res&&res.error==="rate"){show("Too many attempts in a short time. Please wait a minute, then try again.");}else{show("Sorry, that didn\u2019t go through. Please try again in a moment.");}}).catch(function(){show("Sorry, that didn\u2019t go through. Please check your connection and try again.");}).finally(function(){busy=false;btn.disabled=false;btn.textContent=label;if(window.turnstile&&wid!==null)window.turnstile.reset(wid);});});
+fetch(ENDPOINT,{method:"POST",body:data}).then(function(r){return r.json().catch(function(){return{ok:false};});}).then(function(res){if(res&&res.ok){form.hidden=true;done.hidden=false;if(window.gtag)gtag("event","generate_lead",{form_name:"white_paper"});link.focus();link.click();}else if(res&&res.error==="invalid"){show("Please check your name and work email, then try again.");}else if(res&&res.error==="rate"){show("Too many attempts in a short time. Please wait a minute, then try again.");}else{show("Sorry, that didn\u2019t go through. Please try again in a moment.");}}).catch(function(){show("Sorry, that didn\u2019t go through. Please check your connection and try again.");}).finally(function(){busy=false;btn.disabled=false;btn.textContent=label;if(window.turnstile&&wid!==null)window.turnstile.reset(wid);});});
 })();</script>
 </main>
 <footer class="site-footer">

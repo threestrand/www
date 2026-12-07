@@ -42,7 +42,8 @@ img,video{max-width:100%}
 
 /* home: three levels */
 .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid #383E49}
-.doors>div{padding:28px 32px 8px;display:flex;flex-direction:column;gap:14px}
+.doors>div{padding:28px 32px 8px;display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:14px;align-items:start}
+.doors>div>a:last-child{justify-self:start}
 .doors>div:first-child{padding-left:0}
 .doors>div:last-child{padding-right:0}
 .doors>div+div{border-left:1px solid #E2DDD4}

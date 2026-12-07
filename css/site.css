@@ -58,6 +58,8 @@ img,video{max-width:100%}
   h2{font-size:28px!important}
 }
 
+@media (max-width:720px){.results{grid-template-columns:1fr!important}}
+
 /* footer */
 .site-footer{background:#2A2F37;color:#CFC9BE;padding:44px var(--gutter) 36px}
 main.content>section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!important}

@@ -1,3 +1,4 @@
+:root{--gutter:clamp(24px,6vw,80px)}
 *{box-sizing:border-box}
 html{scroll-padding-top:84px}
 body{margin:0;background:#FFFFFF;color:#383E49;font-family:'Schibsted Grotesk',Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -10,7 +11,7 @@ img,video{max-width:100%}
 
 /* header + navigation */
 .site-header{background:#383E49;position:sticky;top:0;z-index:50}
-.site-nav{max-width:1248px;margin:0 auto;padding:0 24px;height:76px;display:flex;align-items:center;gap:28px;position:relative}
+.site-nav{max-width:calc(1200px + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter);height:76px;display:flex;align-items:center;gap:28px;position:relative}
 .brand{display:flex;align-items:center;gap:5px;text-decoration:none;color:#EEEAE3;margin-right:auto}
 .brand:hover{color:#FFFFFF}
 .brand svg{width:33px;height:21px;display:block}
@@ -31,7 +32,7 @@ img,video{max-width:100%}
 .site-header.open .bars::after{transform:translateY(-7px) rotate(-45deg)}
 @media (max-width:1080px){
   .nav-toggle{display:flex}
-  .menu{display:none;position:absolute;left:0;right:0;top:76px;background:#383E49;flex-direction:column;align-items:stretch;gap:0;padding:4px 24px 24px;border-top:1px solid #4A505B;box-shadow:0 16px 24px rgba(20,22,26,.25)}
+  .menu{display:none;position:absolute;left:0;right:0;top:76px;background:#383E49;flex-direction:column;align-items:stretch;gap:0;padding:4px var(--gutter) 24px;border-top:1px solid #4A505B;box-shadow:0 16px 24px rgba(20,22,26,.25)}
   .site-header.open .menu{display:flex}
   .menu a{font-size:17px;padding:15px 0;border-bottom:1px solid #4A505B}
   .menu a:hover{border-bottom-color:#4A505B}
@@ -56,11 +57,11 @@ img,video{max-width:100%}
   .flow .arrow{display:none}
   h1{font-size:36px!important}
   h2{font-size:28px!important}
-  section{padding-left:20px!important;padding-right:20px!important}
 }
 
 /* footer */
-.site-footer{background:#2A2F37;color:#CFC9BE;padding:44px 24px 36px}
+.site-footer{background:#2A2F37;color:#CFC9BE;padding:44px var(--gutter) 36px}
+main.content>section{padding-left:var(--gutter)!important;padding-right:var(--gutter)!important}
 .site-footer .wrap{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:22px;font-size:14px;line-height:1.5}
 .foot-brand{display:flex;align-items:center;gap:4px;color:#EEEAE3}
 .foot-brand svg{width:25px;height:16px}

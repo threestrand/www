@@ -6,7 +6,7 @@
 const FROM = { email: "website@threestrandpartners.com", name: "3Strand website" };
 const TO = "hello@threestrandpartners.com";
 const ACTION = "contact";
-const LEVELS = ["PE Fund", "PE Firm", "Portfolio Company", "More than one"];
+const LEVELS = ["PE Fund", "PE Firm", "Portfolio Company", "Other"];
 const MAX = { name: 100, email: 254, phone: 40, firm: 150, priority: 4000 };
 const PHONE_RE = /^[0-9+().\-\s]{7,40}$|^[0-9+().\-\s]{7,30}(x|ext\.?)\s?[0-9]{1,6}$/i;
 const EMAIL_RE = /^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[^\s@<>(),;:"]+$/;
@@ -118,7 +118,7 @@ export default {
       ["Work email", email],
       ["Phone", phone || "(not given)"],
       ["Company", firm || "(not given)"],
-      ["Topic", level || "(not given)"],
+      ["Subject", level || "(not given)"],
       ["Message", priority || "(not given)"],
     ];
     const text = rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n\n") +

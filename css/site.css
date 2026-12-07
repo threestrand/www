@@ -58,6 +58,8 @@ img,video{max-width:100%}
   h2{font-size:28px!important}
 }
 
+.results>div{transition:border-top-color .15s ease}
+.results>div:hover{border-top-color:#8E3434!important}
 @media (max-width:720px){.results{grid-template-columns:1fr!important}}
 
 /* footer */

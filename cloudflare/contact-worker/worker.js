@@ -54,7 +54,7 @@ async function handleDownload(env, get, ip, cors) {
   const human = await verifyTurnstile(env, get("cf-turnstile-response"), ip, "download");
   if (!human) return json({ ok: false, error: "verification" }, 403, cors);
   const rows = [["Full name", name], ["Work email", email], ["Downloaded", paper]];
-  const footer = "Sent from the Insights page at threestrandpartners.com. They gave their details to download the paper and agreed to join the 3Strand email list.";
+  const footer = "Sent from the Insights page at threestrandpartners.com.";
   const text = rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n\n") + "\n\n" + footer;
   return send(env, { from: FROM, to: TO, replyTo: email, subject: "White paper download: " + name, text: text, html: rowsHtml(rows, footer) }, cors);
 }

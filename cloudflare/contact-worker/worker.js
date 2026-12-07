@@ -116,9 +116,9 @@ export default {
     const rows = [
       ["Full name", name],
       ["Work email", email],
-      ["Mobile phone", phone || "(not given)"],
+      ["Phone", phone || "(not given)"],
       ["Company", firm || "(not given)"],
-      ["Role", level || "(not given)"],
+      ["Topic", level || "(not given)"],
       ["Message", priority || "(not given)"],
     ];
     const text = rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n\n") +

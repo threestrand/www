@@ -4,10 +4,10 @@ Static site for 3Strand Partners, served by GitHub Pages from `main` (custom dom
 
 ## Rules come from Teams
 
-Brand rules, naming, voice and the change process are kept in the firm's Microsoft Teams, not in this repo. Before editing copy or design, read them through the Microsoft 365 connector (the `3strand-brand` and `3strand-website` skills say how):
+Brand rules, naming, voice, writing rules, and the change process are kept in the firm's Microsoft Teams, not in this repo. Before editing copy or design, read them through the Microsoft 365 connector. The `3strand-brand` and `3strand-website` skills say how.
 
-1. Partners team → General → Files → `Brand/3Strand Design Pack/README.md`
-2. `Playbook/Website.md` and `Playbook/Decisions log.md` in the same place
+1. Start with the map: Partners team → General → Files → `Assets/Notes/README.md` ("3Strand skills and assets"). It lists where every other file lives, so follow it rather than any path written here.
+2. Read the brand rules, the style rules, the website copy guide, the website process page, and the Decisions log at the locations the map gives.
 
 If they can't be reached, say so before changing any wording or styling.
 
@@ -19,6 +19,8 @@ If they can't be reached, say so before changing any wording or styling.
 4. Don't touch `CNAME`, `robots.txt` or `.nojekyll`.
 
 ## Workflow
+
+The full steps, owners, and open items are on the website process page in Teams (see the map). The summary below is for quick reference; the Teams page wins if they differ.
 
 1. Work on a branch, never directly on `main`.
 2. After any edit to `src/pages/`, `build.py` or the CSS, run `python3 build.py` and commit the source and built files together. Never hand-edit a built `index.html`.
